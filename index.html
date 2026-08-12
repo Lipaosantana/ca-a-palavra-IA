@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Criativa - Interface Interativa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #b8b8b8;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section h2 {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #4ecdc4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: rgba(78, 205, 196, 0.2);
+            border: 1px solid #4ecdc4;
+            color: #4ecdc4;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: #4ecdc4;
+            color: #0f0c29;
+            transform: translateY(-2px);
+        }
+
+        .tag.active {
+            background: #4ecdc4;
+            color: #0f0c29;
+        }
+
+        .center-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .text-input-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            color: #ff6b6b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        textarea {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            color: #ffffff;
+            font-size: 1em;
+            font-family: inherit;
+            resize: none;
+            min-height: 120px;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.2);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(78, 205, 196, 0.3);
+        }
+
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 4px solid #ff6b6b;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .info-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+        }
+
+        .info-card p {
+            font-size: 0.85em;
+            color: #d0d0d0;
+            line-height: 1.5;
+        }
+
+        .footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsivo */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .tag-group {
+                flex-direction: column;
+            }
+
+            .tag {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 IA Criativa — Interface Interativa</h1>
+            <p class="subtitle">Combine palavras para gerar ideias incríveis, clique para ver mais informações e edite quando precisar.</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Section - Word Bank -->
+            <div class="section">
+                <h2>📚 Banco de Palavras</h2>
+                
+                <h3 style="font-size: 0.9em; color: #4ecdc4; margin: 20px 0 12px 0; text-transform: uppercase;">Criatividade</h3>
+                <div class="tag-group">
+                    <span class="tag">Inovação</span>
+                    <span class="tag">Design</span>
+                    <span class="tag">Tecnologia</span>
+                    <span class="tag">Futuro</span>
+                    <span class="tag">Transformação</span>
+                </div>
+
+                <h3 style="font-size: 0.9em; color: #4ecdc4; margin: 20px 0 12px 0; text-transform: uppercase;">Ação</h3>
+                <div class="tag-group">
+                    <span class="tag">Executar</span>
+                    <span class="tag">Criar</span>
+                    <span class="tag">Construir</span>
+                    <span class="tag">Ampliar</span>
+                </div>
+
+                <h3 style="font-size: 0.9em; color: #4ecdc4; margin: 20px 0 12px 0; text-transform: uppercase;">Análise</h3>
+                <div class="tag-group">
+                    <span class="tag">Visão</span>
+                    <span class="tag">Dados</span>
+                    <span class="tag">Estratégia</span>
+                    <span class="tag">Insights</span>
+                </div>
+            </div>
+
+            <!-- Center Section - Input Area -->
+            <div class="section center-section">
+                <div class="text-input-area">
+                    <label class="input-label">✨ Arraste as palavras para aqui (Montar frase)</label>
+                    <textarea id="phraseInput" placeholder="Cole ou arraste suas palavras aqui para compor uma frase..."></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="clearPhrase()">🗑️ Limpar</button>
+                    <button class="btn-secondary" onclick="generateIdea()">💡 Gerar Ideia</button>
+                </div>
+            </div>
+
+            <!-- Right Section - Word Information -->
+            <div class="section info-section">
+                <h2>ℹ️ Informações da Palavra</h2>
+
+                <div class="info-card">
+                    <h3>💭 Conceito</h3>
+                    <p id="conceptInfo">Selecione uma palavra para ver mais detalhes sobre seu conceito, aplicações e significado profundo.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎯 Aplicação</h3>
+                    <p id="applicationInfo">Descubra como aplicar a palavra selecionada em diferentes contextos e situações reais.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>✅ Ação Sugerida</h3>
+                    <p id="actionInfo">Veja qual ação você pode tomar inspirado na palavra e conceito selecionado.</p>
+                </div>
+
+                <button class="btn-secondary" style="width: 100%; margin-top: 10px;" onclick="saveIdea()">💾 Salvar</button>
+                <button class="btn-primary" style="width: 100%;" onclick="cancelEdit()">❌ Cancelar</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Este projeto é um exemplo simples para explorar ideias e visualizar mais informações. Código em <strong>HTML/CSS/JS</strong>.</p>
+            <p style="margin-top: 10px; color: #666;">🌟 Desenvolvido com criatividade e tecnologia</p>
+        </footer>
+    </div>
+
+    <script>
+        // Dados das palavras
+        const wordData = {
+            'Inovação': {
+                concept: 'Processo de criar algo novo ou melhorar algo existente.',
+                application: 'Aplicada em produtos, serviços e processos empresariais.',
+                action: 'Experimente novas abordagens para resolver problemas antigos.'
+            },
+            'Design': {
+                concept: 'Arte de planificar a disposição de elementos visuais.',
+                application: 'Presente em interfaces, marcas e experiências do usuário.',
+                action: 'Reimagine a estética dos seus projetos.'
+            },
+            'Tecnologia': {
+                concept: 'Aplicação de conhecimento científico para fins práticos.',
+                application: 'Usada em praticamente todos os setores modernos.',
+                action: 'Explore ferramentas e plataformas inovadoras.'
+            },
+            'Futuro': {
+                concept: 'O tempo que ainda não chegou, cheio de possibilidades.',
+                application: 'Fundamental para planejamento estratégico.',
+                action: 'Comece a construir sua visão de amanhã hoje.'
+            },
+            'Transformação': {
+                concept: 'Mudança profunda na forma ou natureza de algo.',
+                application: 'Essencial para evolução pessoal e organizacional.',
+                action: 'Abraçe a mudança como oportunidade de crescimento.'
+            }
+        };
+
+        // Adicionar event listeners aos tags
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                const word = this.textContent;
+                document.getElementById('phraseInput').value += (document.getElementById('phraseInput').value ? ' ' : '') + word;
+                showWordInfo(word);
+            });
+        });
+
+        function showWordInfo(word) {
+            const info = wordData[word] || {
+                concept: 'Palavra não catalogada',
+                application: 'Explore o uso desta palavra em novos contextos',
+                action: 'Crie sua própria interpretação e significado'
+            };
+
+            document.getElementById('conceptInfo').textContent = info.concept;
+            document.getElementById('applicationInfo').textContent = info.application;
+            document.getElementById('actionInfo').textContent = info.action;
+        }
+
+        function clearPhrase() {
+            document.getElementById('phraseInput').value = '';
+            document.getElementById('conceptInfo').textContent = 'Selecione uma palavra para ver mais detalhes sobre seu conceito, aplicações e significado profundo.';
+            document.getElementById('applicationInfo').textContent = 'Descubra como aplicar a palavra selecionada em diferentes contextos e situações reais.';
+            document.getElementById('actionInfo').textContent = 'Veja qual ação você pode tomar inspirado na palavra e conceito selecionado.';
+        }
+
+        function generateIdea() {
+            const phrase = document.getElementById('phraseInput').value;
+            if (phrase.trim() === '') {
+                alert('Por favor, adicione palavras antes de gerar uma ideia!');
+                return;
+            }
+            alert('💡 Sua ideia foi gerada:\n\n"' + phrase + '"\n\nAgora refine e customize conforme necessário!');
+        }
+
+        function saveIdea() {
+            const phrase = document.getElementById('phraseInput').value;
+            if (phrase.trim() === '') {
+                alert('Nada para salvar!');
+                return;
+            }
+            const ideas = JSON.parse(localStorage.getItem('ideas') || '[]');
+            ideas.push({
+                phrase: phrase,
+                date: new Date().toLocaleString('pt-BR')
+            });
+            localStorage.setItem('ideas', JSON.stringify(ideas));
+            alert('✅ Ideia salva com sucesso!');
+        }
+
+        function cancelEdit() {
+            document.getElementById('phraseInput').value = '';
+            alert('Operação cancelada.');
+        }
+    </script>
+</body>
+</html>
